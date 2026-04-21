@@ -1,16 +1,16 @@
 {
-  "name": "arbiscan-pro-backend",
-  "version": "4.0.0",
-  "description": "ArbiScan Pro v4 - High-performance arbitrage backend with WebSocket feeds, bot engine, and trade execution",
+  "name": "mad-arb-scanner-pro",
+  "version": "5.0.0",
+  "description": "MAD Arb Scanner Pro - Production-grade sports betting arbitrage detection system",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
     "dev": "nodemon server.js",
-    "bot": "node bot/engine.js",
-    "test": "node test/test-connections.js"
+    "client": "cd client && npm start",
+    "build": "cd client && npm run build",
+    "test": "node test/test-odds.js"
   },
   "dependencies": {
-    "ccxt": "^4.2.0",
     "ws": "^8.16.0",
     "express": "^4.18.2",
     "cors": "^2.8.5",
@@ -18,12 +18,17 @@
     "node-telegram-bot-api": "^0.64.0",
     "better-sqlite3": "^9.4.3",
     "axios": "^1.6.7",
-    "crypto": "^1.0.1",
     "chalk": "^4.1.2",
-    "node-cron": "^3.0.3"
+    "node-cron": "^3.0.3",
+    "uuid": "^9.0.1",
+    "lodash": "^4.17.21",
+    "puppeteer": "^21.6.1",
+    "cheerio": "^1.0.0-rc.12",
+    "eventemitter3": "^5.0.1"
   },
   "devDependencies": {
-    "nodemon": "^3.0.3"
+    "nodemon": "^3.0.3",
+    "concurrently": "^8.2.2"
   },
   "engines": {
     "node": ">=18.0.0"

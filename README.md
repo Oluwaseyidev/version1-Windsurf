@@ -1,35 +1,63 @@
-# ArbiScan Pro v4 — Backend
+# MAD Arb Scanner Pro v5.0
 
-High-performance Node.js arbitrage backend with:
-- WebSocket connections to 9 exchanges simultaneously (sub-second price updates)
-- Arbitrage detector running every 2 seconds
-- Semi-auto and Full-auto bot engine
-- SQLite database for trade history
-- Telegram alerts (works even when browser is closed)
-- REST API for frontend
-- Full rate-limit protection and safety guards
+**High-Performance, Production-Grade Sports Betting Arbitrage Detection System**
+
+A professional-grade trading tool designed for serious arbitrage bettors. Features real-time odds scanning across 16 bookmakers, 2-way and 3-way arbitrage detection, commission-adjusted calculations, and a modern React-based trading dashboard.
+
+## 🎯 Core Features
+
+- **Real-time arbitrage detection** across 16 supported bookmakers
+- **2-way and 3-way arbitrage** support with precise calculations
+- **Commission handling** for exchanges (Betfair, Matchbook, Smarkets, Betdaq)
+- **Professional arbitrage calculator** with stake optimization
+- **Country-based filtering** for opportunities
+- **High-performance data pipeline** processing thousands of odds per second
+- **Modern React UI** with WebSocket real-time updates
+- **SQLite database** for opportunity history and statistics
+- **Telegram alerts** for high-profit opportunities
 
 ---
 
-## FOLDER STRUCTURE
+## 📁 Folder Structure
 
 ```
-arbiscan-backend/
-├── server.js               ← Main entry point (start here)
-├── .env.example            ← Copy to .env and fill in your keys
+mad-arb-scanner/
+├── src/
+│   ├── server.js              # Main server entry point
+│   ├── core/
+│   │   ├── ArbitrageEngine.js # Arbitrage detection engine
+│   │   ├── OddsNormalizer.js  # Data normalization layer
+│   │   └── DataPipeline.js    # High-performance data pipeline
+│   ├── bookmakers/
+│   │   ├── BookmakerAdapter.js      # Base adapter class
+│   │   ├── BookmakerManager.js      # Adapter coordinator
+│   │   ├── PinnacleAdapter.js       # Pinnacle API adapter
+│   │   ├── BetfairAdapter.js        # Betfair Exchange adapter
+│   │   └── ...                      # Other bookmaker adapters
+│   ├── database/
+│   │   └── Database.js        # SQLite database operations
+│   ├── routes/
+│   │   └── api.js            # REST API endpoints
+│   └── websocket/
+│       └── handler.js        # WebSocket connection handler
+├── client/                   # React frontend
+│   ├── src/
+│   │   ├── components/       # React components
+│   │   │   ├── Header.tsx
+│   │   │   ├── Sidebar.tsx
+│   │   │   ├── OpportunitiesTable.tsx
+│   │   │   ├── Calculator.tsx
+│   │   │   └── StatsPanel.tsx
+│   │   ├── hooks/          # Custom React hooks
+│   │   ├── types.ts        # TypeScript type definitions
+│   │   ├── App.tsx         # Main app component
+│   │   └── index.tsx       # Entry point
+│   ├── public/
+│   └── package.json
+├── data/                     # Database directory (auto-created)
+├── .env.example             # Environment configuration template
 ├── package.json
-├── routes.js               ← REST API endpoints
-├── core/
-│   ├── priceEngine.js      ← WebSocket connections to all exchanges
-│   └── arbDetector.js      ← Finds arbitrage opportunities every 2s
-├── bot/
-│   └── engine.js           ← Trade execution (semi + full auto)
-├── db/
-│   └── database.js         ← SQLite database (auto-created)
-├── notifications/
-│   └── telegram.js         ← Telegram bot alerts
-└── data/
-    └── arbiscan.db         ← Created automatically on first run
+└── README.md
 ```
 
 ---

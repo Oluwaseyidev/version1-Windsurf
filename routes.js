@@ -6,8 +6,8 @@
 
 const express  = require('express');
 const router   = express.Router();
-const Database = require('./db/database');
-const BotEngine= require('./bot/engine');
+const Database = require('./database');
+const BotEngine= require('./engine');
 
 // ── STATUS ────────────────────────────────────────────────────
 router.get('/status', (req, res) => {

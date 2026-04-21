@@ -13,10 +13,11 @@ const WebSocket  = require('ws');
 const chalk      = require('chalk');
 
 const PriceEngine   = require('./priceEngine');
-const ArbDetector   = require('./engine');
-const BotEngine     = require('./bot/engine');
-const Database      = require('./db/database');
-const TelegramBot   = require('./notifications/telegram');
+ const ArbDetector   = require('./engine');
+
+const BotEngine     = require('./engine');
+const Database      = require('./database');
+const TelegramBot   = require('./telegram');
 const routes        = require('./routes');
 
 // ── INIT ────────────────────────────────────────────────────
